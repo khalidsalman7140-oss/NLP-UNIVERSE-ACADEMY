@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: nlp-universe-nexus
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    disk:
+      name: nexus-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.12.3'
+      - key: NLP_HOST_KEY
+        generateValue: true
+      - key: NLP_DB_PATH
+        value: /var/data/nexus.db
+      - key: NLP_SECURE_COOKIE
+        value: '1'
+      - key: OPENBLAS_NUM_THREADS
+        value: '1'

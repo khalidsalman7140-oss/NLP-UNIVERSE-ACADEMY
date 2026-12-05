@@ -1,0 +1,11 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+scikit-learn==1.9.1
+qrcode==8.2
+Pillow==13.0.0
+
+gensim==4.4.0
+websockets>=14,<17
+
+pypdf==6.21.4
+
